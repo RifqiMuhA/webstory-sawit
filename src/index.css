@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Grandstander:wght@700;900&family=Poppins:wght@300;400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-blue-950;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
