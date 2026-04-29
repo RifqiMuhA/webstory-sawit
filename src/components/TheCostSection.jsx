@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import Map, { Source, Layer } from 'react-map-gl/mapbox';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
-const MAPBOX_TOKEN = 'pk.eyJ1IjoibmZhdWxlZWEiLCJhIjoiY21vZTlpZ3g5MGFraTJyb2txMjk3b2RuZyJ9.JlIcU5CzZLuTmLncy8vrbQ';
 const TILESET_LOSS           = 'nfauleea.16bktauq';
 const TILESET_TREECOVER      = 'nfauleea.3q7bz2mi';
 const TILESET_OILPALM        = 'nfauleea.76w5anlm';
@@ -763,43 +762,110 @@ function MapboxMap({ scrollProgress, isScene2, scene2Progress, isScene3, scene3P
     <Map
       ref={mapRef}
       onLoad={onMapLoad}
-      mapboxAccessToken={MAPBOX_TOKEN}
-      initialViewState={{ longitude: 105, latitude: -0.9, zoom: 5.3, pitch: 28, bearing: -1 }}
-      style={{ width: '100%', height: '100%' }}
+      mapboxAccessToken={import.meta.env.VITE_MAPBOX_TOKEN}
+      initialViewState={{
+        longitude: 105,
+        latitude: -0.9,
+        zoom: 5.3,
+        pitch: 28,
+        bearing: -1,
+      }}
+      style={{ width: "100%", height: "100%" }}
       mapStyle="mapbox://styles/mapbox/satellite-v9"
       projection="globe"
-      fog={{ 
-        color: 'rgba(1,6,8,0.98)', 
-        'high-color': 'rgba(1,6,8,1)', 
-        'horizon-blend': 0.12, 
-        'space-color': '#010608', 
-        'star-intensity': 0.75,
-        'range': [0.5, 12]
+      fog={{
+        color: "rgba(1,6,8,0.98)",
+        "high-color": "rgba(1,6,8,1)",
+        "horizon-blend": 0.12,
+        "space-color": "#010608",
+        "star-intensity": 0.75,
+        range: [0.5, 12],
       }}
-      scrollZoom={false} dragPan={false} dragRotate={false} doubleClickZoom={false} touchZoomRotate={false} keyboard={false}
+      scrollZoom={false}
+      dragPan={false}
+      dragRotate={false}
+      doubleClickZoom={false}
+      touchZoomRotate={false}
+      keyboard={false}
     >
-      <Source id="treecover-src" type="raster" url={`mapbox://${TILESET_TREECOVER}`} tileSize={256}>
+      <Source
+        id="treecover-src"
+        type="raster"
+        url={`mapbox://${TILESET_TREECOVER}`}
+        tileSize={256}
+      >
         <Layer id="treecover-layer" type="raster" paint={treecoverPaint} />
       </Source>
-      <Source id="loss-src" type="raster" url={`mapbox://${TILESET_LOSS}`} tileSize={256}>
+      <Source
+        id="loss-src"
+        type="raster"
+        url={`mapbox://${TILESET_LOSS}`}
+        tileSize={256}
+      >
         <Layer id="loss-layer" type="raster" paint={lossPaint} />
       </Source>
-      <Source id="oilpalm-src" type="raster" url={`mapbox://${TILESET_OILPALM}`} tileSize={256}>
-        <Layer id="oilpalm-layer" type="raster" paint={{
-          'raster-opacity': oilPalmOpacity,
-          'raster-color-mix': [255, 0, 0, 0],
-          'raster-color-range': [0, 255],
-          'raster-color': ['interpolate', ['linear'], ['raster-value'], 0, 'rgba(0,0,0,0)', 100, 'rgba(0,0,0,0)', 128, 'rgba(200,242,48,0.3)', 180, 'rgba(200,242,48,0.7)', 220, 'rgba(220,255,80,0.88)', 255, 'rgba(240,255,120,1.0)'],
-          'raster-resampling': 'nearest',
-        }} />
-      </Source>
-      <Source id="oilpalm-points-src" type="vector" url={`mapbox://${TILESET_OILPALM_POINTS}`}>
-        <Layer id="oilpalm-icons" type="symbol" source-layer="oilpalm_points-6lztwb"
-          layout={{ 'icon-image': 'palm-icon', 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.18, 7, 0.3, 9, 0.48], 'icon-allow-overlap': false, 'icon-anchor': 'bottom' }}
-          paint={{ 'icon-opacity': oilPalmOpacity }}
+      <Source
+        id="oilpalm-src"
+        type="raster"
+        url={`mapbox://${TILESET_OILPALM}`}
+        tileSize={256}
+      >
+        <Layer
+          id="oilpalm-layer"
+          type="raster"
+          paint={{
+            "raster-opacity": oilPalmOpacity,
+            "raster-color-mix": [255, 0, 0, 0],
+            "raster-color-range": [0, 255],
+            "raster-color": [
+              "interpolate",
+              ["linear"],
+              ["raster-value"],
+              0,
+              "rgba(0,0,0,0)",
+              100,
+              "rgba(0,0,0,0)",
+              128,
+              "rgba(200,242,48,0.3)",
+              180,
+              "rgba(200,242,48,0.7)",
+              220,
+              "rgba(220,255,80,0.88)",
+              255,
+              "rgba(240,255,120,1.0)",
+            ],
+            "raster-resampling": "nearest",
+          }}
         />
       </Source>
-
+      <Source
+        id="oilpalm-points-src"
+        type="vector"
+        url={`mapbox://${TILESET_OILPALM_POINTS}`}
+      >
+        <Layer
+          id="oilpalm-icons"
+          type="symbol"
+          source-layer="oilpalm_points-6lztwb"
+          layout={{
+            "icon-image": "palm-icon",
+            "icon-size": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              5,
+              0.18,
+              7,
+              0.3,
+              9,
+              0.48,
+            ],
+            "icon-allow-overlap": false,
+            "icon-anchor": "bottom",
+          }}
+          paint={{ "icon-opacity": oilPalmOpacity }}
+        />
+      </Source>
     </Map>
   );
 }
